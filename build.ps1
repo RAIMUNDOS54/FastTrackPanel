@@ -18,6 +18,7 @@ if (-not $p.WaitForExit(180000)) { $p.Kill(); throw 'VB6 did not finish in 3 min
 Get-Content $log
 if (-not (Test-Path (Join-Path $here 'FastTrackPanel.exe'))) { throw 'build failed' }
 "built FastTrackPanel.exe $version"
+& (Join-Path $here 'tools\set-exe-icon.ps1') -Exe (Join-Path $here 'FastTrackPanel.exe')
 if (-not $Release) { return }
 
 if (-not $MakeNsis) { $MakeNsis = @("${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
