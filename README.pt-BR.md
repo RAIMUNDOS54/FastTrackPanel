@@ -109,11 +109,11 @@ O FastTrackPanel é gratuito. Se ele salvou a sua Fast Track Pro, você pode apo
 
 <img src="docs/pix.png" width="220" height="220" alt="QR Code Pix para doação ao FastTrackPanel">
 
-- **Chave Pix (CPF):** 109.625.097-79
+- **Chave Pix (aleatoria):** 6005a6d7-fdba-482b-b7e3-b8f4acfa1e2c
 - **Pix copia e cola:**
 
   ```
-  00020126580014br.gov.bcb.pix0111109625097790221Doacao FastTrackPanel5204000053039865802BR5914GABRIEL VELOSO6006BRASIL62070503***6304FFB0
+  00020126830014br.gov.bcb.pix01366005a6d7-fdba-482b-b7e3-b8f4acfa1e2c0221Doacao FastTrackPanel5204000053039865802BR5914GABRIEL VELOSO6006BRASIL62070503***6304DB36
   ```
 
 Fora do Brasil: [PayPal](https://www.paypal.com/donate/?business=punkore8%40gmail.com&no_recurring=0&item_name=FastTrackPanel&currency_code=USD) (punkore8@gmail.com).
