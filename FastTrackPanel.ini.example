@@ -1,0 +1,7 @@
+; Copy to FastTrackPanel.ini (beside FastTrackPanel.exe) to name channels.
+; Windows' USB Audio driver calls every Fast Track Pro channel "Analog Connector".
+; Keys are endpoint ids from "FastTrackPanel.exe /list" (written to FastTrackPanel.out).
+[Labels]
+;{0.0.0.00000000}.{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}=Outputs 1 & 2 (balanced and unbalanced)
+;{0.0.0.00000000}.{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}=Outputs 3 & 4 (S/PDIF and unbalanced)
+;{0.0.1.00000000}.{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}=Inputs 1 & 2 (balanced)

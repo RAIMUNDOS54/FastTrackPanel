@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastTrackPanel - fix the M-Audio Fast Track Pro muffled sound on Windows 10 and 11</title>
+<meta name="description" content="Free tool for the M-Audio Fast Track Pro on Windows 10 and 11: fixes the muffled or distorted sound after Windows starts, turns channels on and off, sets the default output and input, and switches between M-Audio's driver and Windows' driver.">
+<meta name="keywords" content="M-Audio Fast Track Pro, Fast Track Pro Windows 11, Fast Track Pro Windows 10, Fast Track Pro not working, muffled sound, distorted sound, no sound after startup, M-Audio driver, MAudioFastTrackPro.sys, blue screen, BSOD, memory integrity incompatible driver, S/PDIF, USB audio interface">
+<link rel="canonical" href="https://raimundos54.github.io/FastTrackPanel/">
+<link rel="alternate" hreflang="en" href="https://raimundos54.github.io/FastTrackPanel/">
+<link rel="alternate" hreflang="pt-BR" href="https://raimundos54.github.io/FastTrackPanel/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://raimundos54.github.io/FastTrackPanel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FastTrackPanel - M-Audio Fast Track Pro on Windows 10 and 11">
+<meta property="og:description" content="Fixes the muffled sound after Windows starts, manages channels and drivers. Free and open source.">
+<meta property="og:url" content="https://raimundos54.github.io/FastTrackPanel/">
+<meta property="og:image" content="https://raimundos54.github.io/FastTrackPanel/screenshot.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FastTrackPanel",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Fixes the M-Audio Fast Track Pro muffled sound after Windows starts, turns channels on and off, sets default devices and switches drivers.",
+  "url": "https://raimundos54.github.io/FastTrackPanel/",
+  "downloadUrl": "https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe",
+  "screenshot": "https://raimundos54.github.io/FastTrackPanel/screenshot.png",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+</head>
+<body>
+<header>
+  <nav><strong>FastTrackPanel</strong> <span class="lang">English | <a href="pt-br/" hreflang="pt-BR">Português (Brasil)</a></span></nav>
+  <h1>Your M-Audio Fast Track Pro, working right on Windows 10 and 11</h1>
+  <p class="lead">A free, small tool that fixes the <strong>muffled sound after Windows starts</strong>, turns the
+  Fast Track Pro's channels on and off, picks the default output and input, and switches between M-Audio's
+  driver and Windows' own driver.</p>
+  <p><a class="button" href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe">Download for Windows (setup, 120 KB)</a>
+  <a class="button secondary" href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-portable.zip">Portable zip</a></p>
+  <p class="small">Version 1.0.0 · MIT License · no administrator rights needed to install ·
+  <a href="https://github.com/RAIMUNDOS54/FastTrackPanel">source code on GitHub</a></p>
+</header>
+<main>
+<img class="shot" src="screenshot.png" width="382" height="393" alt="FastTrackPanel window: Fast Track Pro channels, default output and input, automatic reset after logon">
+
+<h2>The problem</h2>
+<p>M-Audio's last driver for the Fast Track Pro (5.10.0.5142, package 6.1.11) was made for Windows 10. On
+Windows 11 the interface often plays <strong>muffled, underwater-like sound right after Windows starts</strong>,
+and it stays that way until you open the M-Audio Panel, untick the output and tick it again.</p>
+
+<h2>Is there a Windows 11 driver for the Fast Track Pro?</h2>
+<p>No official one: M-Audio's last package (6.1.11, driver 5.10.0.5142, <code>MAudioFastTrackPro.sys</code>) dates from
+2015. Owners report these problems with it on Windows 11 and Windows 10:</p>
+<ul>
+  <li>muffled, dull or distorted sound after Windows starts, fixed only by disabling and enabling the output in the
+  M-Audio control panel;</li>
+  <li>blue screens (BSOD) naming <code>MAudioFastTrackPro.sys</code>, such as <code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code>
+  or <code>DRIVER_POWER_STATE_FAILURE</code>;</li>
+  <li>Windows Security's <em>Memory integrity</em> refusing to turn on because of the incompatible M-Audio driver;</li>
+  <li>missing outputs or a wrong default device after a reboot.</li>
+</ul>
+
+<h2>What FastTrackPanel does</h2>
+<ul>
+  <li><strong>Automatic fix after logon.</strong> 30 seconds after you log on, it unticks and re-ticks your
+  active output in the M-Audio Panel, checks that Windows saw the output go and come back, and restores your
+  default output and input. One checkbox turns it on or off.</li>
+  <li><strong>Reset output</strong> button for the same fix at any time.</li>
+  <li><strong>Channels:</strong> turn Outputs 1 &amp; 2, Outputs 3 &amp; 4 (S/PDIF) and Inputs 1 &amp; 2 on or off,
+  and choose the default output and input.</li>
+  <li><strong>Driver switch:</strong> move the Fast Track Pro to Windows' built-in USB Audio driver (no muffled
+  sound, no crashes from the old driver, but 16-bit, 44.1 kHz, no ASIO) and back to M-Audio's driver, which
+  is saved first.</li>
+</ul>
+
+<h2>Install</h2>
+<ol>
+  <li>Install M-Audio's Fast Track Pro driver from M-Audio's website, if it is not installed yet.</li>
+  <li>Download <a href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe">FastTrackPanel-Setup.exe</a> and run it.
+  Windows SmartScreen may warn about an unknown publisher (the program is not code-signed yet): choose
+  <em>More info</em>, then <em>Run anyway</em>.</li>
+  <li>Keep "Fix the muffled sound automatically after logon" ticked. That's it.</li>
+</ol>
+
+<h2 id="donate">Donate</h2>
+<p>FastTrackPanel is free. If it saved your Fast Track Pro, you can support it:</p>
+<p><a class="button" href="https://www.paypal.com/donate/?business=punkore8%40gmail.com&amp;no_recurring=0&amp;item_name=FastTrackPanel&amp;currency_code=USD">Donate with PayPal</a></p>
+<p class="note">PayPal: punkore8@gmail.com. In Brazil, <a href="pt-br/#doacoes">Pix</a>.</p>
+
+<h2>Questions</h2>
+<h3>Does it change M-Audio's files?</h3>
+<p>No. It uses M-Audio's own driver and Panel as installed; it only clicks the Panel's checkbox for you.</p>
+<h3>Which driver should I use?</h3>
+<p>M-Audio's driver keeps 24-bit, ASIO and the Panel, and in our test the voice sounded fuller with it. Windows'
+driver has none of the old driver's problems but sounded thinner (about 6 dB more 8-12 kHz). Try both: the
+switch can be undone.</p>
+<h3>Does it need administrator rights?</h3>
+<p>Only for switching drivers (Windows asks). Installing and the automatic fix do not.</p>
+<h3>Can I remove it?</h3>
+<p>Yes: Settings &gt; Apps &gt; FastTrackPanel &gt; Uninstall. The automatic fix is removed with it.</p>
+</main>
+<footer>
+  <p>FastTrackPanel is free software under the MIT License, by <a href="https://github.com/RAIMUNDOS54">RAIMUNDOS54</a>.
+  Not affiliated with or endorsed by inMusic Brands (M-Audio) or Avid. M-Audio and Fast Track are their trademarks.</p>
+</footer>
+</body>
+</html>

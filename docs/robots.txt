@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raimundos54.github.io/FastTrackPanel/sitemap.xml

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastTrackPanel - corrige o som abafado da M-Audio Fast Track Pro no Windows 10 e 11</title>
+<meta name="description" content="Ferramenta gratuita para a M-Audio Fast Track Pro no Windows 10 e 11: corrige o som abafado ou distorcido depois que o Windows inicia, liga e desliga canais, define a saída e a entrada padrão e alterna entre o driver da M-Audio e o driver do Windows.">
+<meta name="keywords" content="M-Audio Fast Track Pro, Fast Track Pro Windows 11, Fast Track Pro Windows 10, Fast Track Pro não funciona, som abafado, som distorcido, sem som depois de iniciar, driver M-Audio, MAudioFastTrackPro.sys, tela azul, BSOD, integridade da memória driver incompatível, S/PDIF, interface de áudio USB">
+<link rel="canonical" href="https://raimundos54.github.io/FastTrackPanel/pt-br/">
+<link rel="alternate" hreflang="en" href="https://raimundos54.github.io/FastTrackPanel/">
+<link rel="alternate" hreflang="pt-BR" href="https://raimundos54.github.io/FastTrackPanel/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://raimundos54.github.io/FastTrackPanel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="FastTrackPanel - M-Audio Fast Track Pro no Windows 10 e 11">
+<meta property="og:description" content="Corrige o som abafado depois que o Windows inicia, controla canais e drivers. Gratuito e de código aberto.">
+<meta property="og:url" content="https://raimundos54.github.io/FastTrackPanel/pt-br/">
+<meta property="og:image" content="https://raimundos54.github.io/FastTrackPanel/screenshot.png">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FastTrackPanel",
+  "inLanguage": "pt-BR",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0.0",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+  "description": "Corrige o som abafado da M-Audio Fast Track Pro depois que o Windows inicia, liga e desliga canais, define os dispositivos padrão e alterna drivers.",
+  "url": "https://raimundos54.github.io/FastTrackPanel/pt-br/",
+  "downloadUrl": "https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe",
+  "screenshot": "https://raimundos54.github.io/FastTrackPanel/screenshot.png",
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+</head>
+<body>
+<header>
+  <nav><strong>FastTrackPanel</strong> <span class="lang"><a href="../" hreflang="en">English</a> | Português (Brasil)</span></nav>
+  <h1>Sua M-Audio Fast Track Pro funcionando direito no Windows 10 e 11</h1>
+  <p class="lead">Uma ferramenta pequena e gratuita que corrige o <strong>som abafado depois que o Windows
+  inicia</strong>, liga e desliga os canais da Fast Track Pro, escolhe a saída e a entrada padrão e alterna entre o
+  driver da M-Audio e o driver do próprio Windows.</p>
+  <p><a class="button" href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe">Baixar para Windows (instalador, 120 KB)</a>
+  <a class="button secondary" href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-portable.zip">Zip portátil</a></p>
+  <p class="small">Versão 1.0.0 · Licença MIT · instala sem direitos de administrador ·
+  <a href="https://github.com/RAIMUNDOS54/FastTrackPanel">código-fonte no GitHub</a></p>
+</header>
+<main>
+<img class="shot" src="../screenshot.png" width="382" height="393" alt="Janela do FastTrackPanel: canais da Fast Track Pro, saída e entrada padrão, reset automático após o logon">
+
+<h2>O problema</h2>
+<p>O último driver da M-Audio para a Fast Track Pro (5.10.0.5142, pacote 6.1.11) foi feito para o Windows 10. No
+Windows 11, a interface muitas vezes toca <strong>som abafado, como debaixo d'água, logo depois que o Windows
+inicia</strong>, e continua assim até você abrir o M-Audio Panel, desmarcar a saída e marcar de novo.</p>
+
+<h2>Existe driver da Fast Track Pro para Windows 11?</h2>
+<p>Oficial, não: o último pacote da M-Audio (6.1.11, driver 5.10.0.5142, <code>MAudioFastTrackPro.sys</code>) é de
+2015. Os donos relatam estes problemas com ele no Windows 11 e no Windows 10:</p>
+<ul>
+  <li>som abafado, sem brilho ou distorcido depois que o Windows inicia, que só volta ao normal desativando e
+  ativando a saída no painel da M-Audio;</li>
+  <li>telas azuis (BSOD) citando <code>MAudioFastTrackPro.sys</code>, como <code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code>
+  ou <code>DRIVER_POWER_STATE_FAILURE</code>;</li>
+  <li>a <em>Integridade da memória</em> da Segurança do Windows que não liga por causa do driver incompatível da
+  M-Audio;</li>
+  <li>saídas sumidas ou dispositivo padrão errado depois de reiniciar.</li>
+</ul>
+
+<h2>O que o FastTrackPanel faz</h2>
+<ul>
+  <li><strong>Correção automática após o logon.</strong> 30 segundos depois do logon, ele desmarca e marca de novo
+  a sua saída ativa no M-Audio Panel, confere que o Windows viu a saída sumir e voltar e restaura a sua saída e
+  entrada padrão. Uma caixa de seleção liga ou desliga isso.</li>
+  <li>Botão <strong>Reset output</strong> para a mesma correção a qualquer momento.</li>
+  <li><strong>Canais:</strong> liga ou desliga Outputs 1 &amp; 2, Outputs 3 &amp; 4 (S/PDIF) e Inputs 1 &amp; 2, e
+  escolhe a saída e a entrada padrão.</li>
+  <li><strong>Troca de driver:</strong> passa a Fast Track Pro para o driver USB Audio do próprio Windows (sem som
+  abafado, sem travamentos do driver antigo, mas 16 bits, 44,1 kHz, sem ASIO) e de volta para o driver da M-Audio,
+  que é guardado antes.</li>
+</ul>
+
+<h2>Instalação</h2>
+<ol>
+  <li>Instale o driver da Fast Track Pro pelo site da M-Audio, se ainda não estiver instalado.</li>
+  <li>Baixe o <a href="https://github.com/RAIMUNDOS54/FastTrackPanel/releases/latest/download/FastTrackPanel-Setup.exe">FastTrackPanel-Setup.exe</a> e execute.
+  O Windows SmartScreen pode avisar sobre um editor desconhecido (o programa ainda não tem assinatura digital):
+  clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.</li>
+  <li>Deixe marcado "Corrigir o som abafado automaticamente após o logon". Pronto.</li>
+</ol>
+
+<h2 id="doacoes">Doações</h2>
+<p>O FastTrackPanel é gratuito. Se ele salvou a sua Fast Track Pro, você pode apoiar o projeto por Pix:</p>
+<img class="pix" src="../pix.png" width="220" height="220" alt="QR Code Pix para doação ao FastTrackPanel">
+<p><strong>Chave Pix (CPF):</strong> 109.625.097-79</p>
+<p><strong>Pix copia e cola:</strong></p>
+<pre class="pix-code">00020126580014br.gov.bcb.pix0111109625097790221Doacao FastTrackPanel5204000053039865802BR5914GABRIEL VELOSO6006BRASIL62070503***6304FFB0</pre>
+<p class="note">Fora do Brasil: <a href="https://www.paypal.com/donate/?business=punkore8%40gmail.com&amp;no_recurring=0&amp;item_name=FastTrackPanel&amp;currency_code=USD">PayPal</a> (punkore8@gmail.com).</p>
+
+<h2>Perguntas</h2>
+<h3>Ele altera arquivos da M-Audio?</h3>
+<p>Não. Ele usa o driver e o Panel da própria M-Audio como estão instalados; só clica na caixa do Panel por você.</p>
+<h3>Qual driver devo usar?</h3>
+<p>O driver da M-Audio mantém 24 bits, ASIO e o Panel, e no nosso teste a voz soou mais cheia com ele. O driver do
+Windows não tem nenhum dos problemas do driver antigo, mas a voz soou mais fina (cerca de 6 dB a mais entre 8 e
+12 kHz). Experimente os dois: a troca pode ser desfeita.</p>
+<h3>Precisa de direitos de administrador?</h3>
+<p>Só para trocar de driver (o Windows pede). A instalação e a correção automática não precisam.</p>
+<h3>Posso remover?</h3>
+<p>Sim: Configurações &gt; Aplicativos &gt; FastTrackPanel &gt; Desinstalar. A correção automática sai junto.</p>
+</main>
+<footer>
+  <p>O FastTrackPanel é software livre sob a Licença MIT, de <a href="https://github.com/RAIMUNDOS54">RAIMUNDOS54</a>.
+  Não é afiliado nem endossado pela inMusic Brands (M-Audio) ou pela Avid. M-Audio e Fast Track são marcas delas.</p>
+</footer>
+</body>
+</html>

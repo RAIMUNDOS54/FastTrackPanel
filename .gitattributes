@@ -1,0 +1,8 @@
+*.frm text eol=crlf
+*.bas text eol=crlf
+*.vbp text eol=crlf
+*.ini text eol=crlf
+*.nsi text eol=crlf
+*.html text eol=crlf
+*.css text eol=crlf
+*.png binary

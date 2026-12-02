@@ -1,0 +1,8 @@
+FastTrackPanel.exe
+FastTrackPanel.out
+build.log
+*.vbw
+.kiro/tmp/
+FastTrackPanel.log
+FastTrackPanel.ini
+dist/
