@@ -28,7 +28,7 @@ Remove-Item $dist -Recurse -ErrorAction SilentlyContinue; New-Item -ItemType Dir
 if ($LASTEXITCODE -ne 0) { throw 'makensis failed' }
 $zipDir = Join-Path $dist 'FastTrackPanel'
 New-Item -ItemType Directory $zipDir | Out-Null
-'FastTrackPanel.exe', 'README.md', 'README.pt-BR.md', 'LICENSE', 'FastTrackPanel.ini.example' | ForEach-Object { Copy-Item (Join-Path $here $_) $zipDir }
+'FastTrackPanel.exe', 'FastTrackPanel.ico', 'README.md', 'README.pt-BR.md', 'LICENSE', 'FastTrackPanel.ini.example' | ForEach-Object { Copy-Item (Join-Path $here $_) $zipDir }
 Compress-Archive -Path $zipDir -DestinationPath (Join-Path $dist 'FastTrackPanel-portable.zip')
 Remove-Item $zipDir -Recurse
 Get-ChildItem $dist -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content (Join-Path $dist 'SHA256SUMS.txt') -Encoding ascii

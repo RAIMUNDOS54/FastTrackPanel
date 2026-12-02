@@ -21,3 +21,5 @@ footer p { max-width: 860px; margin: 0 auto; padding: 20px; }
 .pix-code { white-space: pre-wrap; word-break: break-all; background: #fff; border: 1px solid #ddd; padding: 10px; font-size: 13px; }
 .note { color: var(--muted); font-size: 15px; }
 code { font-size: 15px; background: #eee; padding: 1px 4px; border-radius: 3px; }
+
+.logo { vertical-align: middle; margin-right: 8px; border-radius: 6px; }
