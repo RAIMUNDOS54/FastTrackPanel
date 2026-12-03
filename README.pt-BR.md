@@ -68,6 +68,8 @@ sumiu, clica de novo, espera ela voltar, define outra vez a saída e a entrada p
 o abriu. Se o primeiro clique não tiver efeito, ele para sem mudar nada. O resultado vai para `FastTrackPanel.log`,
 ao lado do executável. As posições dos cliques foram medidas no Panel 6.1.11.
 
+O M-Audio Panel trava os controles dos canais enquanto o áudio está tocando ("The channel controls are disabled because audio is streaming"). Nesse caso, o FastTrackPanel passa a reprodução por alguns segundos para outro dispositivo de saída (sem som, para nada ser ouvido nele) e desativa a saída da Fast Track no Windows, o que a libera; depois faz o reset e devolve a reprodução. Isso precisa de um segundo dispositivo de saída no Windows (por exemplo o áudio da placa-mãe ou do monitor); sem ele, pause a reprodução e aperte Ctrl+Alt+F de novo.
+
 ### Driver da M-Audio ou driver do Windows?
 
 | | Driver da M-Audio | Driver USB Audio do Windows |

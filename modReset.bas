@@ -96,10 +96,37 @@ Public Function ResetOutput(result As String) As Boolean
         Sleep 2500                                   ' let it read the hardware state
     End If
 
+    Dim parked As String, parkedMuted As Boolean, ownId As String
     ClickAt h, CHECK_X, y
-    If Not WaitOutput(desc, False, 8000) Then
-        result = "The Panel did not react; nothing was changed."
-    Else
+    If Not WaitOutput(desc, False, 6000) Then
+        ' The Panel locks its channel controls while audio is streaming. Move Windows' default output to another
+        ' device (muted, so nothing is heard there) so players release the Fast Track, then try again.
+        parked = OtherActiveOutput()
+        ownId = ActiveOutput(desc)
+        If Len(parked) > 0 And Len(ownId) > 0 Then
+            parkedMuted = GetEndpointMute(parked)
+            SetEndpointMute parked, True
+            SetDefaultEndpoint parked
+            Sleep 1000
+            ' disabling the Windows endpoint closes every stream on it, so the Panel unlocks
+            SetEndpointEnabled ownId, False
+            Sleep 2500
+            ClickAt h, CHECK_X, y
+            Sleep 2500
+            SetEndpointEnabled ownId, True        ' the Panel's untick already removed it; this only undoes our disable
+            If Not WaitOutput(desc, False, 6000) Then
+                SetEndpointEnabled ownId, True
+                SetDefaultEndpoint ownId
+                Sleep 800
+                If Not parkedMuted Then SetEndpointMute parked, False
+                parked = ""
+                result = "Audio is still streaming to the Fast Track (a program holds it). Pause playback, then reset again."
+            End If
+        Else
+            result = "Audio is streaming, and the M-Audio Panel locks its controls while it does. Pause playback, then reset again."
+        End If
+    End If
+    If Len(result) = 0 Then
         Sleep 500
         ClickAt h, CHECK_X, y
         If Not WaitOutput(desc, True, 10000) Then
@@ -116,7 +143,11 @@ Public Function ResetOutput(result As String) As Boolean
                 Next
             End If
             ResetOutput = True
-            result = "Output reset (" & desc & ")."
+            result = "Output reset (" & desc & ")." & IIf(Len(parked) > 0, " Playback was moved away for a moment and back.", "")
+        End If
+        If Len(parked) > 0 Then
+            Sleep 800
+            If Not parkedMuted Then SetEndpointMute parked, False
         End If
     End If
     If pid <> 0 Then ClosePanel h, pid

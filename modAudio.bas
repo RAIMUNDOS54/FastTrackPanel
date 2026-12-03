@@ -145,6 +145,58 @@ Public Function ChannelLabel(ep As EndpointInfo) As String
     ChannelLabel = s
 End Function
 
+' An active output that is not the Fast Track Pro (to park the sound on for a moment), or "".
+Public Function OtherActiveOutput() As String
+    Dim pEnum As Long, pColl As Long, pDev As Long, pStore As Long, cnt As Long, i As Long
+    pEnum = CreateObj(CLSID_MMDeviceEnumerator, IID_IMMDeviceEnumerator)
+    If pEnum = 0 Then Exit Function
+    If CallV(pEnum, 3, 0, STATE_ACTIVE, VarPtr(pColl)) = 0 Then
+        CallV pColl, 3, VarPtr(cnt)
+        For i = 0 To cnt - 1
+            If CallV(pColl, 4, i, VarPtr(pDev)) = 0 Then
+                If CallV(pDev, 4, 0, VarPtr(pStore)) = 0 Then
+                    If InStr(1, PropString(pStore, KEY_HW, 2), FAST_TRACK_HW, vbTextCompare) = 0 And Len(OtherActiveOutput) = 0 Then
+                        OtherActiveOutput = GetEndpointId(pDev)
+                    End If
+                    ReleaseObj pStore
+                End If
+                ReleaseObj pDev
+            End If
+        Next
+        ReleaseObj pColl
+    End If
+    ReleaseObj pEnum
+End Function
+
+' IAudioEndpointVolume of an endpoint (caller releases), or 0.
+Private Function EndpointVolume(ByVal id As String) As Long
+    Dim pEnum As Long, pDev As Long, iid As GUIDT, p As Long
+    pEnum = CreateObj(CLSID_MMDeviceEnumerator, IID_IMMDeviceEnumerator)
+    If pEnum = 0 Then Exit Function
+    If CallV(pEnum, 5, StrPtr(id), VarPtr(pDev)) = 0 Then              ' GetDevice
+        iid = MakeGuid("{5CDF2C82-841E-4546-9722-0CF74078229A}")
+        If CallV(pDev, 3, VarPtr(iid), 23, 0, VarPtr(p)) = 0 Then EndpointVolume = p   ' Activate, CLSCTX_ALL
+        ReleaseObj pDev
+    End If
+    ReleaseObj pEnum
+End Function
+
+Public Function GetEndpointMute(ByVal id As String) As Boolean
+    Dim p As Long, m As Long
+    p = EndpointVolume(id)
+    If p = 0 Then Exit Function
+    If CallV(p, 15, VarPtr(m)) = 0 Then GetEndpointMute = (m <> 0)        ' GetMute
+    ReleaseObj p
+End Function
+
+Public Sub SetEndpointMute(ByVal id As String, ByVal muted As Boolean)
+    Dim p As Long
+    p = EndpointVolume(id)
+    If p = 0 Then Exit Sub
+    CallV p, 14, IIf(muted, 1, 0), 0                                       ' SetMute
+    ReleaseObj p
+End Sub
+
 ' Enables or disables an endpoint, like right-click > Enable/Disable in the Windows Sound panel.
 Public Function SetEndpointEnabled(ByVal id As String, ByVal enabled As Boolean) As Long
     Dim p As Long
