@@ -24,6 +24,7 @@ problems with it. FastTrackPanel works around the most common one and gives you 
 |---|---|
 | **Muffled, "underwater", dull or distorted sound right after Windows starts or after logon** | Fixes it automatically 30 s after every logon, the same way you would by hand: unticks and re-ticks the output in the M-Audio Panel. |
 | **Sound only comes back after disabling and enabling the Fast Track Pro in its control panel** | The **Reset output** button and the automatic reset do that for you, and check it worked. |
+| **Sound turns muffled later, in the middle of a song, video or movie** | Press **Ctrl+Alt+F** anywhere: the same reset, without opening anything (Start-menu shortcut "Reset Fast Track Pro output"). |
 | **Blue screen (BSOD) naming `MAudioFastTrackPro.sys`** (`DRIVER_IRQL_NOT_LESS_OR_EQUAL`, `IRQL_NOT_LESS_OR_EQUAL`, `DRIVER_POWER_STATE_FAILURE`), often under heavy load | **Driver...** moves the interface to Windows' own driver, so the old driver is not loaded at all. |
 | **Windows Security > Memory integrity cannot be turned on because of an incompatible M-Audio driver** | Same: with Windows' driver the M-Audio package is removed (a copy is kept to switch back). |
 | **Outputs or inputs missing, wrong default device after a reboot** | Turn channels on or off and set the default output and input in one window. |
@@ -49,7 +50,7 @@ with Windows.
 | Channels | Every Fast Track Pro channel Windows shows. Unticking one disables it (Windows Sound panel > Disable). |
 | Default output / Default input | Makes that channel the Windows default (all roles). |
 | Reset the output automatically after logon | Adds or removes a shortcut in your Startup folder that runs `FastTrackPanel.exe /reset /delay 30`. |
-| Reset output | Does the reset now. |
+| Reset output | Does the reset now. **Ctrl+Alt+F** does it from anywhere. |
 | Driver... | Switches between M-Audio's driver and Windows' driver (see below). |
 | M-Audio... / Sound... | Opens the M-Audio Panel / the Windows Sound panel. |
 

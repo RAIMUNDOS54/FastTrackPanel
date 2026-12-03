@@ -25,6 +25,7 @@ relatam problemas. O FastTrackPanel contorna o mais comum e dá uma saída para 
 |---|---|
 | **Som abafado, "debaixo d'água", sem brilho ou distorcido logo depois que o Windows inicia ou após o logon** | Corrige sozinho 30 s depois de cada logon, do jeito que você faria à mão: desmarca e marca de novo a saída no M-Audio Panel. |
 | **O som só volta depois de desativar e ativar a Fast Track Pro no painel dela** | O botão **Reset output** e o reset automático fazem isso por você e conferem se deu certo. |
+| **O som fica abafado depois, no meio de uma música, vídeo ou filme** | Aperte **Ctrl+Alt+F** em qualquer lugar: o mesmo reset, sem abrir nada (atalho "Reset Fast Track Pro output" no menu Iniciar). |
 | **Tela azul (BSOD) citando `MAudioFastTrackPro.sys`** (`DRIVER_IRQL_NOT_LESS_OR_EQUAL`, `IRQL_NOT_LESS_OR_EQUAL`, `DRIVER_POWER_STATE_FAILURE`), muitas vezes com o PC sob carga pesada | **Driver...** passa a interface para o driver do próprio Windows, e o driver antigo deixa de ser carregado. |
 | **Segurança do Windows > Integridade da memória não liga por causa de um driver incompatível da M-Audio** | O mesmo: com o driver do Windows o pacote da M-Audio é removido (uma cópia fica guardada para voltar). |
 | **Saídas ou entradas sumidas, dispositivo padrão errado depois de reiniciar** | Liga e desliga canais e define a saída e a entrada padrão numa só janela. |
@@ -52,7 +53,7 @@ Basic 6 de que ele precisa já vem no Windows.
 | Channels (canais) | Todos os canais da Fast Track Pro que o Windows mostra. Desmarcar um desativa o canal (painel Som do Windows > Desativar). |
 | Default output / Default input | Torna aquele canal o padrão do Windows (todas as funções). |
 | Reset the output automatically after logon | Cria ou remove um atalho na sua pasta Inicializar que executa `FastTrackPanel.exe /reset /delay 30`. |
-| Reset output | Faz o reset agora. |
+| Reset output | Faz o reset agora. **Ctrl+Alt+F** faz o mesmo de qualquer lugar. |
 | Driver... | Alterna entre o driver da M-Audio e o driver do Windows (veja abaixo). |
 | M-Audio... / Sound... | Abre o M-Audio Panel / o painel Som do Windows. |
 

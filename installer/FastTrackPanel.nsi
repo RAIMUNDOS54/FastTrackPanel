@@ -75,6 +75,8 @@ Section "!$(SecApp)" SEC_APP
   CreateDirectory "$SMPROGRAMS\${APP}"
   CreateShortcut "$SMPROGRAMS\${APP}\${APP}.lnk" "$INSTDIR\${APP}.exe" "" "$INSTDIR\FastTrackPanel.ico" 0
   CreateShortcut "$SMPROGRAMS\${APP}\Uninstall ${APP}.lnk" "$INSTDIR\Uninstall.exe"
+  ; Ctrl+Alt+F anywhere: the output reset, for when the sound turns muffled during playback
+  CreateShortcut "$SMPROGRAMS\${APP}\Reset Fast Track Pro output.lnk" "$INSTDIR\${APP}.exe" "/reset" "$INSTDIR\FastTrackPanel.ico" 0 SW_SHOWMINIMIZED "ALT|CONTROL|F" "Fixes the muffled Fast Track Pro sound"
   WriteRegStr HKCU "Software\${APP}" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "${VERSION}"
@@ -117,6 +119,7 @@ Section "Uninstall"
   RMDir "$INSTDIR"
   Delete "$SMPROGRAMS\${APP}\${APP}.lnk"
   Delete "$SMPROGRAMS\${APP}\Uninstall ${APP}.lnk"
+  Delete "$SMPROGRAMS\${APP}\Reset Fast Track Pro output.lnk"
   RMDir "$SMPROGRAMS\${APP}"
   Delete "$DESKTOP\${APP}.lnk"
   DeleteRegKey HKCU "${UNINST_KEY}"
