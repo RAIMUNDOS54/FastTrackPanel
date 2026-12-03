@@ -169,9 +169,7 @@ Private Sub Form_Load()
     On Error GoTo 0
     lblTitle.Font.Size = 14
     lblTitle.Font.Bold = True
-    On Error Resume Next
-    Me.Icon = LoadPicture(App.Path & "\FastTrackPanel.ico")
-    On Error GoTo 0
+    SetAppIcon Me.hwnd
     lblTitle.ForeColor = &H1E8CE6     ' the M-Audio panel's orange
     If Len(Trim$(Command$)) > 0 Then RunCommandLine Trim$(Command$): Unload Me: Exit Sub
     FinishPendingSwitch
