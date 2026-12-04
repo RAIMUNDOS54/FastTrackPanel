@@ -64,7 +64,7 @@ clicks again, waits until it is back, sets the default output and input again, a
 it. If the first click has no effect, it stops without changing anything. Results go to `FastTrackPanel.log`
 beside the exe. The click positions were measured on Panel 6.1.11.
 
-The M-Audio Panel locks its channel controls while audio is playing ("The channel controls are disabled because audio is streaming"). When that happens, FastTrackPanel moves playback for a few seconds to another output device (muted, so nothing is heard there) and disables the Fast Track output in Windows, which releases it; then it does the reset and moves playback back. This needs a second output device in Windows (for example the motherboard or monitor audio); without one, pause playback and press Ctrl+Alt+F again.
+The M-Audio Panel locks its channel controls while audio is playing ("The channel controls are disabled because audio is streaming") and ignores the click. FastTrackPanel then changes nothing and says so: pause playback and press Ctrl+Alt+F again. (Version 1.0.4 forced the unlock by moving playback to another device and disabling the Fast Track output in Windows; with M-Audio's driver that could leave the sound broken until Windows restarted, so 1.0.5 removed it.)
 
 ### M-Audio's driver or Windows' driver?
 
