@@ -53,12 +53,25 @@ Basic 6 de que ele precisa já vem no Windows.
 | Channels (canais) | Todos os canais da Fast Track Pro que o Windows mostra. Desmarcar um desativa o canal (painel Som do Windows > Desativar). |
 | Default output / Default input | Torna aquele canal o padrão do Windows (todas as funções). |
 | Reset the output automatically after logon | Cria ou remove um atalho na sua pasta Inicializar que executa `FastTrackPanel.exe /reset /delay 30`. |
+| Reset by restarting the Fast Track Pro | Faz o Reset e o Ctrl+Alt+F reiniciarem o aparelho por software, como desconectar e reconectar (veja abaixo). Pede permissão de administrador uma vez. |
 | Reset output | Faz o reset agora. **Ctrl+Alt+F** faz o mesmo de qualquer lugar. |
 | Driver... | Alterna entre o driver da M-Audio e o driver do Windows (veja abaixo). |
 | M-Audio... / Sound... | Abre o M-Audio Panel / o painel Som do Windows. |
 
 Com o driver da M-Audio, os canais desligados no M-Audio Panel não existem para o Windows, por isso não aparecem na
 lista.
+
+### Reiniciar o aparelho (quando o som some, não só fica abafado)
+
+Às vezes, com o PC ligado há muito tempo, a saída S/PDIF fica muda ou continua abafada e ligar e desligar a saída não
+resolve mais; só desconectar o cabo USB ou reiniciar o Windows traz o som de volta, e puxar o cabo pode travar o
+Windows (tela azul) com esse driver antigo. Com "Reset by restarting the Fast Track Pro" marcado, o Reset e o
+Ctrl+Alt+F reiniciam o aparelho por software: o Windows para e liga o aparelho em ordem (`pnputil /restart-device`, o
+mesmo que Desativar e Ativar no Gerenciador de Dispositivos), e o driver carrega de novo com os canais e a taxa de
+amostragem que ele mesmo guardou. Nada é alterado. O som para por alguns segundos. Marcar a opção pede permissão de
+administrador uma vez: ela cria uma tarefa agendada "FastTrackPanel - restart the Fast Track Pro" com privilégios
+elevados, que o Reset depois inicia sem pedir nada. O reset do logon continua com o liga-desliga da saída. Detalhes
+em `%LOCALAPPDATA%\FastTrackPanel\restart.log`.
 
 ### Como o reset funciona
 
@@ -94,7 +107,8 @@ O resultado é gravado em `FastTrackPanel.out`, ao lado do executável.
 
 ```
 FastTrackPanel.exe /list                     canais, estados, padrões, ids dos endpoints
-FastTrackPanel.exe /reset [/delay <s>]       o reset da saída (driver da M-Audio)
+FastTrackPanel.exe /reset [/delay <s>]       o reset (reinício do aparelho quando configurado; com /delay sempre o liga-desliga da saída)
+FastTrackPanel.exe /restart-device          o reinício do aparelho (precisa da tarefa, veja acima)
 FastTrackPanel.exe /install | /uninstall     reset automático após o logon, ligado / desligado
 FastTrackPanel.exe /driver windows | maudio  troca de driver (pede permissão de administrador)
 FastTrackPanel.exe /enable <id> | /disable <id> | /default <id>

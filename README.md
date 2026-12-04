@@ -50,11 +50,23 @@ with Windows.
 | Channels | Every Fast Track Pro channel Windows shows. Unticking one disables it (Windows Sound panel > Disable). |
 | Default output / Default input | Makes that channel the Windows default (all roles). |
 | Reset the output automatically after logon | Adds or removes a shortcut in your Startup folder that runs `FastTrackPanel.exe /reset /delay 30`. |
+| Reset by restarting the Fast Track Pro | Makes Reset and Ctrl+Alt+F restart the device in software, like replugging it (see below). Asks for administrator permission once. |
 | Reset output | Does the reset now. **Ctrl+Alt+F** does it from anywhere. |
 | Driver... | Switches between M-Audio's driver and Windows' driver (see below). |
 | M-Audio... / Sound... | Opens the M-Audio Panel / the Windows Sound panel. |
 
 With M-Audio's driver, channels turned off in the M-Audio Panel do not exist for Windows, so they are not listed.
+
+### Restarting the device (when the sound is lost, not only muffled)
+
+Sometimes, after the PC has been on for a long time, the S/PDIF output goes silent or stays muffled and toggling the
+output no longer helps; only unplugging the USB cable or restarting Windows brings it back, and pulling the cable can
+crash Windows with this old driver. With "Reset by restarting the Fast Track Pro" ticked, Reset and Ctrl+Alt+F restart
+the device in software instead: Windows stops and starts it in order (`pnputil /restart-device`, the same as Disable
+and Enable in Device Manager), so the driver loads again with its own saved channels and sample rate. Nothing is
+changed. Sound stops for a few seconds. Ticking it asks for administrator permission once: it creates a scheduled
+task "FastTrackPanel - restart the Fast Track Pro" with the highest privileges, which Reset then starts without a
+prompt. The logon reset keeps the lighter output toggle. Details go to `%LOCALAPPDATA%\FastTrackPanel\restart.log`.
 
 ### How the reset works
 
@@ -89,7 +101,8 @@ Results are written to `FastTrackPanel.out` beside the exe.
 
 ```
 FastTrackPanel.exe /list                     channels, states, defaults, endpoint ids
-FastTrackPanel.exe /reset [/delay <s>]       the output reset (M-Audio's driver)
+FastTrackPanel.exe /reset [/delay <s>]       the reset (device restart when set up; with /delay always the output toggle)
+FastTrackPanel.exe /restart-device          the device restart (needs the task, see above)
 FastTrackPanel.exe /install | /uninstall     automatic reset after logon on / off
 FastTrackPanel.exe /driver windows | maudio  driver switch (asks for administrator permission)
 FastTrackPanel.exe /enable <id> | /disable <id> | /default <id>
