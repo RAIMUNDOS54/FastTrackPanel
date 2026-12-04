@@ -23,7 +23,7 @@ relatam problemas. O FastTrackPanel contorna o mais comum e dá uma saída para 
 
 | Sintoma | O que o FastTrackPanel faz |
 |---|---|
-| **Som abafado, "debaixo d'água", sem brilho ou distorcido logo depois que o Windows inicia ou após o logon** | Corrige sozinho 30 s depois de cada logon, do jeito que você faria à mão: desmarca e marca de novo a saída no M-Audio Panel. |
+| **Som abafado, "debaixo d'água", sem brilho ou distorcido logo depois que o Windows inicia ou após o logon** | Corrige sozinho 30 s depois de cada logon, o mesmo que desmarcar e marcar de novo a saída no M-Audio Panel, sem abri-lo. |
 | **O som só volta depois de desativar e ativar a Fast Track Pro no painel dela** | O botão **Reset output** e o reset automático fazem isso por você e conferem se deu certo. |
 | **O som fica abafado depois, no meio de uma música, vídeo ou filme** | Aperte **Ctrl+Alt+F** em qualquer lugar: o mesmo reset, sem abrir nada (atalho "Reset Fast Track Pro output" no menu Iniciar). |
 | **Tela azul (BSOD) citando `MAudioFastTrackPro.sys`** (`DRIVER_IRQL_NOT_LESS_OR_EQUAL`, `IRQL_NOT_LESS_OR_EQUAL`, `DRIVER_POWER_STATE_FAILURE`), muitas vezes com o PC sob carga pesada | **Driver...** passa a interface para o driver do próprio Windows, e o driver antigo deixa de ser carregado. |
@@ -62,13 +62,19 @@ lista.
 
 ### Como o reset funciona
 
-O M-Audio Panel desenha os próprios controles, então o FastTrackPanel abre o Panel (ou usa o que já estiver
-aberto), clica na caixa da saída ativa (Outputs 1 & 2 ou Outputs 3 & 4), espera o Windows informar que essa saída
-sumiu, clica de novo, espera ela voltar, define outra vez a saída e a entrada padrão e fecha o Panel se foi ele que
-o abriu. Se o primeiro clique não tiver efeito, ele para sem mudar nada. O resultado vai para `FastTrackPanel.log`,
-ao lado do executável. As posições dos cliques foram medidas no Panel 6.1.11.
+Desde a 1.0.8 o FastTrackPanel fala direto com o driver da M-Audio, com a mesma chamada que o M-Audio Panel faz por
+meio do programa auxiliar dele, então nenhuma janela abre e nada é clicado. Ele lê os canais e a taxa de
+amostragem no driver, desliga só a saída que está ligada (Outputs 1 & 2 ou Outputs 3 & 4), espera o Windows
+informar que ela sumiu, liga de novo, espera ela voltar e define outra vez a saída e a entrada padrão. Termina
+com exatamente os canais e a taxa que encontrou, e nunca muda a taxa de amostragem. O resultado vai para
+`FastTrackPanel.log`, ao lado do executável; `FastTrackPanel.exe /status` mostra o que o driver informa sem mudar nada.
 
-O M-Audio Panel trava os controles dos canais enquanto o áudio está tocando ("The channel controls are disabled because audio is streaming") e ignora o clique. O FastTrackPanel então não muda nada e avisa: pause a reprodução e aperte Ctrl+Alt+F de novo. (A versão 1.0.4 forçava a liberação passando a reprodução para outro dispositivo e desativando a saída da Fast Track no Windows; com o driver da M-Audio isso podia deixar o som quebrado até reiniciar o Windows, por isso saiu na 1.0.5. A versão 1.0.6 oferecia reiniciar o aparelho por software (`pnputil /restart-device`); quando o Windows não conseguia parar o aparelho, o driver da M-Audio ficava mudo e a reconexão seguinte travou o Windows, por isso saiu na 1.0.7. Quando o som some e o reset não o traz de volta, reinicie o Windows.)
+Enquanto o áudio está tocando, o driver não deve receber mudanças de canal (o M-Audio Panel trava os
+controles nessa hora), então o reset não muda nada e avisa: pause a reprodução e aperte Ctrl+Alt+F de novo.
+Programas que capturam o som do PC mantêm a saída ativa mesmo sem nada tocando, por exemplo ferramentas de acesso
+remoto como o RustDesk. (Soluções anteriores saíram porque, com o driver da M-Audio, podiam deixar o som
+quebrado até reiniciar o Windows: passar a reprodução para outro dispositivo e desativar a saída na 1.0.4, e
+reiniciar o aparelho por software na 1.0.6. Quando o som some e o reset não o traz de volta, reinicie o Windows.)
 
 ### Driver da M-Audio ou driver do Windows?
 

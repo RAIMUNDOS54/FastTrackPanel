@@ -22,7 +22,7 @@ problems with it. FastTrackPanel works around the most common one and gives you 
 
 | Symptom | What FastTrackPanel does |
 |---|---|
-| **Muffled, "underwater", dull or distorted sound right after Windows starts or after logon** | Fixes it automatically 30 s after every logon, the same way you would by hand: unticks and re-ticks the output in the M-Audio Panel. |
+| **Muffled, "underwater", dull or distorted sound right after Windows starts or after logon** | Fixes it automatically 30 s after every logon, the same as unticking and re-ticking the output in the M-Audio Panel, without opening it. |
 | **Sound only comes back after disabling and enabling the Fast Track Pro in its control panel** | The **Reset output** button and the automatic reset do that for you, and check it worked. |
 | **Sound turns muffled later, in the middle of a song, video or movie** | Press **Ctrl+Alt+F** anywhere: the same reset, without opening anything (Start-menu shortcut "Reset Fast Track Pro output"). |
 | **Blue screen (BSOD) naming `MAudioFastTrackPro.sys`** (`DRIVER_IRQL_NOT_LESS_OR_EQUAL`, `IRQL_NOT_LESS_OR_EQUAL`, `DRIVER_POWER_STATE_FAILURE`), often under heavy load | **Driver...** moves the interface to Windows' own driver, so the old driver is not loaded at all. |
@@ -58,13 +58,19 @@ With M-Audio's driver, channels turned off in the M-Audio Panel do not exist for
 
 ### How the reset works
 
-The M-Audio Panel draws its own controls, so FastTrackPanel opens it (or uses it if it is open), clicks the
-checkbox of the active output (Outputs 1 & 2 or Outputs 3 & 4), waits until Windows reports that output gone,
-clicks again, waits until it is back, sets the default output and input again, and closes the Panel if it opened
-it. If the first click has no effect, it stops without changing anything. Results go to `FastTrackPanel.log`
-beside the exe. The click positions were measured on Panel 6.1.11.
+Since 1.0.8 FastTrackPanel talks to M-Audio's driver directly, with the same driver call the M-Audio Panel makes
+through its helper program, so no window opens and nothing is clicked. It reads the channels and the sample rate
+from the driver, turns off only the output that is on (Outputs 1 & 2 or Outputs 3 & 4), waits until Windows reports
+it gone, turns it back on, waits until it is back and sets the default output and input again. It ends with exactly
+the channels and sample rate it found, and never changes the sample rate. Results go to `FastTrackPanel.log`
+beside the exe; `FastTrackPanel.exe /status` shows what the driver reports without changing anything.
 
-The M-Audio Panel locks its channel controls while audio is playing ("The channel controls are disabled because audio is streaming") and ignores the click. FastTrackPanel then changes nothing and says so: pause playback and press Ctrl+Alt+F again. (Version 1.0.4 forced the unlock by moving playback to another device and disabling the Fast Track output in Windows; with M-Audio's driver that could leave the sound broken until Windows restarted, so 1.0.5 removed it. Version 1.0.6 offered a device restart in software (`pnputil /restart-device`); when Windows could not stop the device, M-Audio's driver was left silent and the next replug crashed Windows, so 1.0.7 removed it too. When the sound is lost and the reset does not bring it back, restart Windows.)
+While audio is streaming the driver should not get channel changes (the M-Audio Panel locks its controls then), so
+the reset changes nothing and says so: pause playback and press Ctrl+Alt+F again. Programs that capture the PC's
+sound keep the output streaming even when nothing plays, for example remote-desktop tools such as RustDesk. (Earlier
+workarounds were removed because with M-Audio's driver they could leave the sound broken until Windows restarted:
+moving playback away and disabling the output in 1.0.4, and a software device restart in 1.0.6. When the sound is
+lost and the reset does not bring it back, restart Windows.)
 
 ### M-Audio's driver or Windows' driver?
 
