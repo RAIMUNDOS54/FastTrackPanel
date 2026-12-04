@@ -32,14 +32,6 @@ Begin VB.Form frmMain
       Top             =   4100
       Width           =   5400
    End
-   Begin VB.CheckBox chkRestart 
-      Caption         =   "Reset by restarting the Fast Track Pro, like replugging it (asks for administrator permission once)"
-      Height          =   480
-      Left            =   120
-      TabIndex        =   15
-      Top             =   4580
-      Width           =   5400
-   End
    Begin VB.CommandButton cmdDriver 
       Caption         =   "Driver..."
       Height          =   375
@@ -217,19 +209,9 @@ Private Sub RunCommandLine(ByVal cmd As String)
         Case "/reset"
             If LCase$(Left$(arg, 6)) = "/delay" Then PauseMs 1000 * IIf(Val(Mid$(arg, 7)) > 600, 600, Val(Mid$(arg, 7)))
             If FinishPendingSwitch() Then LogLine "finished the driver switch after the restart"
-            ' after logon (/delay) the light output toggle; Ctrl+Alt+F restarts the device when that is set up
-            If Len(arg) = 0 And RestartTaskInstalled() Then ok = RestartDevice(res) Else ok = ResetOutput(res)
+            ok = ResetOutput(res)
             Print #f, res
             LogLine "/reset: " & res
-        Case "/restart-device"
-            ok = RestartDevice(res)
-            Print #f, res
-            LogLine "/restart-device: " & res
-        Case "/restart-device-elevated"
-            RestartDeviceElevated
-        Case "/restart-task"
-            res = RestartTaskElevated(arg)
-            Print #f, "/restart-task " & arg & " -> " & IIf(Len(res) = 0, "ok", res)
         Case "/driver-elevated"
             res = SwitchDriverElevated(arg)
             Print #f, "/driver-elevated " & arg & " -> " & IIf(Len(res) = 0, "ok", res)
@@ -349,10 +331,7 @@ Private Sub RefreshUi(ByVal force As Boolean)
     chkAuto.Visible = showMAudio
     chkAuto.Value = IIf(AutoResetInstalled(), vbChecked, vbUnchecked)
     chkAuto.Top = lblHint.Top + IIf(showHint, lblHint.Height + 60, 0)
-    chkRestart.Visible = showMAudio
-    If showMAudio Then chkRestart.Value = IIf(RestartTaskInstalled(), vbChecked, vbUnchecked)
-    chkRestart.Top = chkAuto.Top + IIf(showMAudio, chkAuto.Height, 0)
-    cmdPanel.Top = chkRestart.Top + IIf(showMAudio, chkRestart.Height + 120, 0)
+    cmdPanel.Top = chkAuto.Top + IIf(showMAudio, chkAuto.Height + 120, 0)
     cmdDriver.Visible = (drv = drvMAudio Or drv = drvWindows)
     ' buttons left to right, only the ones that apply
     Dim btn As Variant, x As Long, b As Object
@@ -468,30 +447,12 @@ Private Sub cmdReset_Click()
     Dim res As String
     Me.MousePointer = vbHourglass
     cmdReset.Enabled = False
-    lblStatus.Caption = IIf(RestartTaskInstalled(), " Restarting the Fast Track Pro...", " Resetting the output...")
-    lblStatus.Refresh
-    If RestartTaskInstalled() Then RestartDevice res Else ResetOutput res
+    ResetOutput res
     LogLine "button: " & res
     cmdReset.Enabled = True
     Me.MousePointer = vbDefault
     RefreshUi True
     lblStatus.Caption = " " & res
-End Sub
-
-Private Sub chkRestart_Click()
-    Dim res As String, want As Boolean
-    If mUpdating Then Exit Sub
-    want = (chkRestart.Value = vbChecked)
-    If want Then
-        If MsgBox("Reset by restarting the Fast Track Pro in software, the same as unplugging and replugging it, " & _
-                  "but in order (no pulled cable, so no blue screen from the old driver)?" & vbCrLf & vbCrLf & _
-                  "Sound stops for a few seconds. Your channels and sample rate stay as they are." & vbCrLf & _
-                  "Windows asks for administrator permission once, now; Ctrl+Alt+F and Reset then need no prompt.", _
-                  vbQuestion Or vbYesNo, "Fast Track Pro restart") <> vbYes Then RefreshUi True: Exit Sub
-    End If
-    res = SetRestartTask(want, Me.hwnd)
-    If Len(res) > 0 Then MsgBox res, vbExclamation, "Fast Track Pro restart"
-    RefreshUi True
 End Sub
 
 Private Sub chkAuto_Click()

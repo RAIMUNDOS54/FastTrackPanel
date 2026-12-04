@@ -97,22 +97,6 @@ Public Function MAudioPublishedInf() As String
     Next
 End Function
 
-' Device instance id of the connected Fast Track Pro running on M-Audio's driver ("" when there is none)
-Public Function FastTrackInstanceId() As String
-    Dim k As Variant, inst As Variant
-    For Each k In SubKeys(USB_ENUM)
-        If UCase$(Left$(k, Len(HW_PREFIX))) = HW_PREFIX Then
-            For Each inst In SubKeys(USB_ENUM & "\" & k)
-                If IsPresent("USB\" & k & "\" & inst) Then
-                    If LCase$(RegString(USB_ENUM & "\" & k & "\" & inst, "Service")) = "mausbfasttrackpro" Then
-                        FastTrackInstanceId = "USB\" & k & "\" & inst: Exit Function
-                    End If
-                End If
-            Next
-        End If
-    Next
-End Function
-
 Public Function IniPath() As String
     IniPath = App.Path & IIf(Right$(App.Path, 1) = "\", "", "\") & "FastTrackPanel.ini"
 End Function

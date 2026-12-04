@@ -53,7 +53,7 @@ Public Function HasDriverBackup() As Boolean
     HasDriverBackup = (Len(Dir$(BackupDir() & "\" & MAUDIO_INF)) > 0)
 End Function
 
-Public Function SysTool(ByVal exe As String) As String
+Private Function SysTool(ByVal exe As String) As String
     ' a 32-bit program sees System32 redirected; Sysnative reaches the 64-bit tools (pnputil has no 32-bit copy)
     If Len(Dir$(Environ$("SystemRoot") & "\Sysnative\" & exe)) > 0 Then
         SysTool = Environ$("SystemRoot") & "\Sysnative\" & exe
