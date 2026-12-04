@@ -68,7 +68,7 @@ sumiu, clica de novo, espera ela voltar, define outra vez a saída e a entrada p
 o abriu. Se o primeiro clique não tiver efeito, ele para sem mudar nada. O resultado vai para `FastTrackPanel.log`,
 ao lado do executável. As posições dos cliques foram medidas no Panel 6.1.11.
 
-O M-Audio Panel trava os controles dos canais enquanto o áudio está tocando ("The channel controls are disabled because audio is streaming") e ignora o clique. O FastTrackPanel então não muda nada e avisa: pause a reprodução e aperte Ctrl+Alt+F de novo. (A versão 1.0.4 forçava a liberação passando a reprodução para outro dispositivo e desativando a saída da Fast Track no Windows; com o driver da M-Audio isso podia deixar o som quebrado até reiniciar o Windows, por isso saiu na 1.0.5.)
+O M-Audio Panel trava os controles dos canais enquanto o áudio está tocando ("The channel controls are disabled because audio is streaming") e ignora o clique. O FastTrackPanel então não muda nada e avisa: pause a reprodução e aperte Ctrl+Alt+F de novo. (A versão 1.0.4 forçava a liberação passando a reprodução para outro dispositivo e desativando a saída da Fast Track no Windows; com o driver da M-Audio isso podia deixar o som quebrado até reiniciar o Windows, por isso saiu na 1.0.5. A versão 1.0.6 oferecia reiniciar o aparelho por software (`pnputil /restart-device`); quando o Windows não conseguia parar o aparelho, o driver da M-Audio ficava mudo e a reconexão seguinte travou o Windows, por isso saiu na 1.0.7. Quando o som some e o reset não o traz de volta, reinicie o Windows.)
 
 ### Driver da M-Audio ou driver do Windows?
 

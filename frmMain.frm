@@ -212,6 +212,11 @@ Private Sub RunCommandLine(ByVal cmd As String)
             ok = ResetOutput(res)
             Print #f, res
             LogLine "/reset: " & res
+        Case "/restart-device-elevated", "/restart-device"
+            ' 1.0.6 restarted the device (pnputil /restart-device) from a scheduled task. With M-Audio's driver a
+            ' refused stop left the sound dead and the next replug crashed Windows, so 1.0.7 removed it. The task
+            ' may still exist (only an administrator can delete it); when it runs, this does nothing.
+            LogLine verb & ": ignored (the device restart was removed in 1.0.7)"
         Case "/driver-elevated"
             res = SwitchDriverElevated(arg)
             Print #f, "/driver-elevated " & arg & " -> " & IIf(Len(res) = 0, "ok", res)

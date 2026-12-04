@@ -108,6 +108,8 @@ SectionEnd
 Section "Uninstall"
   nsExec::Exec 'taskkill /f /im ${APP}.exe'
   ExecWait '"$INSTDIR\${APP}.exe" /uninstall'
+  ; the 1.0.6 device-restart task, if it was set up (removing it may need administrator rights)
+  nsExec::Exec 'schtasks /delete /tn "FastTrackPanel - restart the Fast Track Pro" /f'
   Delete "$INSTDIR\${APP}.exe"
   Delete "$INSTDIR\${APP}.out"
   Delete "$INSTDIR\README.md"
