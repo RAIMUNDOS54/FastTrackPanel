@@ -7,7 +7,10 @@ master list of the owner's requests, the work on them and the plans. The full ru
 `AGENTS.md` in the Hipnoticus microservices repo (github.com/Hipnoticus/Microservices; on the main machine
 `H:\Hipnoticus\Web\Applications\public_application\microservices`). Read them before the first report. In short:
 
-- Tool: `pwsh -NoProfile -File <microservices>/tools/trello/trello.ps1 open|note|report|inbox|show`.
+- Tool: `pwsh -NoProfile -File <microservices>/tools/trello/trello.ps1 ensure|open|note|report|inbox|show`.
+- Start of every chat, without being asked: `trello.ps1 ensure` (timeout 360 s; clone or pull the microservices repo
+  first). It signs the machine in (a browser opens: tell the owner to click Accept), finds the board and sends queued
+  messages. Making it work is the agent's job, never the owner's.
 - Every chat has a card and every owner message goes on it, conversation codes (BTY, YR, CWEEA, ...) included; read
   codes with the meanings in that `AGENTS.md` ("Owner shorthand"). Kiro hooks do this in the microservices
   workspace; elsewhere `open -Title "<request>" -Project "FastTrackPanel"` at the start and `note -Card <id>` for each
