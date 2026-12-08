@@ -29,3 +29,9 @@ git's view): own work committed and pushed, pointers of clean pushed submodules 
 `git update-index --skip-worktree`, a submodule kept on another branch set to `ignore = all` locally, detached HEADs
 fixed (`tools\reattach-detached.ps1` in the microservices repo). Another chat's unfinished work is left alone and named
 in one line. Full rule: "Git" section of the microservices `AGENTS.md` and `.kiro/steering/clean-git-tab.md` there.
+
+## Short answers (owner rule, 2026-12-08)
+
+Answer like Claude Opus 4.8: at most 5 lines by default, results and what the owner must do or decide only. No
+narration, causes, file lists, paths, hashes or counts unless he asks. Full rule: `.kiro/steering/concise-answers.md` of
+the microservices repo.
