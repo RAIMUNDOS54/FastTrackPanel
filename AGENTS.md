@@ -21,3 +21,11 @@ master list of the owner's requests, the work on them and the plans. The full ru
 - If Trello fails, carry on with the task and say so in one line.
 
 Project label for this repository: `FastTrackPanel`.
+
+## Git tab clean after every task (owner rule, 2026-12-08)
+
+When a task ends, the editor's Git tab shows nothing for this repo and the parents that hold its pointer (Windows
+git's view): own work committed and pushed, pointers of clean pushed submodules committed, symlinks marked
+`git update-index --skip-worktree`, a submodule kept on another branch set to `ignore = all` locally, detached HEADs
+fixed (`tools\reattach-detached.ps1` in the microservices repo). Another chat's unfinished work is left alone and named
+in one line. Full rule: "Git" section of the microservices `AGENTS.md` and `.kiro/steering/clean-git-tab.md` there.
