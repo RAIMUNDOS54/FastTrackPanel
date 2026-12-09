@@ -35,3 +35,11 @@ in one line. Full rule: "Git" section of the microservices `AGENTS.md` and `.kir
 Answer like Claude Opus 4.8: at most 5 lines by default, results and what the owner must do or decide only. No
 narration, causes, file lists, paths, hashes or counts unless he asks. Full rule: `.kiro/steering/concise-answers.md` of
 the microservices repo.
+
+## Architecture overview always current (owner rule, 2026-12-09)
+
+After every major change (a service, app, site or project added, removed or renamed; a new stack or database; a
+CI/CD, deploy, security, observability or infrastructure change), update the default architecture overview in the
+Hipnoticus microservices repo: `.docs/architecture/index.html`, then `.docs/architecture/build.ps1` and
+`tools/publish-architecture.ps1`. Full rule: "Architecture overview" section of the microservices `AGENTS.md` and
+`.kiro/steering/architecture-doc-current.md` there.
