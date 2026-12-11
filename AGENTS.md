@@ -43,3 +43,11 @@ CI/CD, deploy, security, observability or infrastructure change), update the def
 Hipnoticus microservices repo: `.docs/architecture/index.html`, then `.docs/architecture/build.ps1` and
 `tools/publish-architecture.ps1`. Full rule: "Architecture overview" section of the microservices `AGENTS.md` and
 `.kiro/steering/architecture-doc-current.md` there.
+
+## Secrets: .SEGREDOS first, always (owner rule, 2026-12-11)
+
+Every password, token, key, certificate, login and private list is in `.SEGREDOS` (folder at the root of the
+Hipnoticus microservices repo, a link to OneDrive; `$env:HIPNOTICUS_SEGREDOS` overrides) and the OCI Vault. Look there
+before asking the owner or saying something is missing; save every new secret there and in the vault in the same task;
+never in this repo (not even a gitignored local file), docs, cards or logs. Full rule: `.kiro/steering/segredos-first.md`
+of the microservices repo (= `~/.kiro/steering/segredos-first.md`).
